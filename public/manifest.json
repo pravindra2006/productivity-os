@@ -1,0 +1,16 @@
+{
+  "name": "Productivity OS",
+  "short_name": "ProductivityOS",
+  "description": "Personal Life, Study, Habit, Productivity & Progress Tracking System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a0f",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
