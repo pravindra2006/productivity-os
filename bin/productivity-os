@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -e
+
+# Productivity OS Desktop Launcher for Linux / Omarchy
+APP_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+SERVER_URL="http://127.0.0.1:4884"
+
+# 1. Check if server is running
+if ! curl -s --max-time 1 "${SERVER_URL}/api/status" > /dev/null 2>&1; then
+  echo "Starting Productivity OS background server..."
+  nohup node "${APP_DIR}/server/index.cjs" > "${HOME}/.local/share/productivity-os/logs/server.log" 2>&1 &
+  sleep 1
+fi
+
+# 2. Launch browser in standalone app mode
+if command -v brave > /dev/null 2>&1; then
+  brave --app="${SERVER_URL}" --class="productivity-os" > /dev/null 2>&1 &
+elif command -v chromium > /dev/null 2>&1; then
+  chromium --app="${SERVER_URL}" --class="productivity-os" > /dev/null 2>&1 &
+elif command -v google-chrome > /dev/null 2>&1; then
+  google-chrome --app="${SERVER_URL}" --class="productivity-os" > /dev/null 2>&1 &
+else
+  xdg-open "${SERVER_URL}" > /dev/null 2>&1 &
+fi
